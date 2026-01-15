@@ -1,0 +1,148 @@
+<!DOCTYPE html><html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>EMUSTATION</title>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Press Start 2P', monospace;
+}body{ background:#000; color:#00ff66; min-height:100vh; background-image: repeating-linear-gradient( to bottom, rgba(0,255,102,0.05) 0px, rgba(0,255,102,0.05) 1px, transparent 2px, transparent 4px ); }
+
+header{ text-align:center; padding:70px 20px 50px; }
+
+header h1{ font-size:3.8rem; text-shadow:0 0 8px #00ff66, 0 0 25px #00aa44; letter-spacing:4px; }
+
+.menu{ max-width:1000px; margin:80px auto; display:flex; flex-direction:column; gap:70px; padding:0 30px; }
+
+.card{ border:3px solid #00ff66; padding:45px; position:relative; pointer-events:auto; }
+
+.card::before{ content:""; position:absolute; inset:6px; border:1px solid #00ff66; }
+
+.card h2{ text-align:center; font-size:1.7rem; margin-bottom:25px; }
+
+.card p{ text-align:center; font-size:0.8rem; line-height:2; }
+
+.prox{ margin-top:25px; color:#ff0055; text-shadow:0 0 6px #ff0055; }
+
+a{ color:#00ff66; text-decoration:none; }
+
+a:hover{ text-shadow:0 0 8px #00ff66; }
+
+footer{ text-align:center; margin:120px 0 40px; font-size:0.6rem; opacity:0.6; } #loader{ position:fixed; inset:0; background:#000; display:flex; align-items:center; justify-content:center; z-index:9999; } .loader-box{ border:3px solid #00ff66; padding:40px 60px; text-align:center; box-shadow:0 0 25px #00ff66; } #loadingText{ margin-top:20px; font-size:0.9rem; } </style>
+
+</head>
+<body>
+<div id="loader">
+  <div class="loader-box">
+    <h2>EMUSTATION OS</h2>
+    <p id="loadingText">Iniciando el sistema</p>
+  </div>
+</div><header>
+  <h1>EMUSTATION</h1>
+  <p id="bienvenida" style="margin-top:30px; font-size:0.9rem; opacity:0; text-shadow:0 0 6px #00ff66;"></p>
+  <p style="margin-top:15px; font-size:0.6rem; opacity:0.7;">EMUSTATION OS v1.0</p>
+</header><section class="menu">  <div class="card">
+    <h2>JUEGOS</h2>
+    <p class="prox">PRÓXIMAMENTE...</p>
+  </div>  <div class="card">
+    <div class="card">
+    <h2>EMULADORES</h2>
+    <p>DESCARGA AQUÍ:<br><br>
+      <a href="https://www.mediafire.com/file/d7qbq4npmefeisi/android-latest.apk/file" target="_blank">[ emuladorPsvita ]</a>
+    </p>
+  </div>  <div class="card">
+    <h2>DESCARGAS</h2>
+    <p>Sistema de descargas en desarrollo.</p>
+    <p class="prox">PRÓXIMAMENTE...</p>
+  </div>  <div class="card">
+    <div class="card">
+    <h2>NOTA:</h2>
+    <p id="notaCorta">
+      Esta página está creada para reunir contenido del mundo gaming que ya existe...
+    </p>
+    <p id="notaCompleta" style="display:none;">
+      Esta pagina esta para subir todo del mundo gaming que ya existe por que es obvio que no es de mi autoria, pero la función que cumple es agarrar puros emuladores y juegos sin virus en una sola página. Juegos de PS1, PS2, PS3 y PSVita.
+    </p>
+    <p style="margin-top:20px;">
+      <a href="javascript:void(0);" onclick="toggleNota(); return false;" id="btnNota">[ MOSTRAR MÁS ]</a>
+    </p>
+  </div></section><footer>
+  EMUSTATION © 2026
+</footer><audio id="beep" src="https://actions.google.com/sounds/v1/alarms/beep_short.ogg" preload="auto"></audio> <audio id="boot" src="https://actions.google.com/sounds/v1/cartoon/clang_and_wobble.ogg" preload="auto"></audio></audio>
+
+<script>
+function toggleNota(){
+  const corta = document.getElementById('notaCorta');
+  const completa = document.getElementById('notaCompleta');
+  const btn = document.getElementById('btnNota');
+
+  if(completa.style.display === 'block'){
+    completa.style.display = 'none';
+    corta.style.display = 'block';
+    btn.textContent = '[ MOSTRAR MÁS ]';
+  } else {
+    completa.style.display = 'block';
+    corta.style.display = 'none';
+    btn.textContent = '[ MOSTRAR MENOS ]';
+  }
+}
+</script><script>
+window.addEventListener('load', () => {
+  const boot = document.getElementById('boot');
+  const loader = document.getElementById('loader');
+  const loadingText = document.getElementById('loadingText');
+
+  boot.volume = 0.4;
+  boot.play();
+
+  let dots = 0;
+  const interval = setInterval(() => {
+    dots = (dots + 1) % 12;
+    loadingText.textContent = 'Iniciando el sistema' + '.'.repeat(dots);
+  }, 500);
+
+  setTimeout(() => {
+    clearInterval(interval);
+    loader.style.display = 'none';
+
+    let usuario = localStorage.getItem('usuarioRetro');
+    if(!usuario){
+      usuario = prompt('Ingresa tu nombre de usuario');
+      if(usuario){
+        localStorage.setItem('usuarioRetro', usuario);
+      } else {
+        usuario = 'Usuario';
+      }
+    }
+
+    const bienvenida = document.getElementById('bienvenida');
+    bienvenida.textContent = usuario + ' se ha unido al servidor';
+    bienvenida.style.opacity = '1';
+
+    const sonido = document.getElementById('beep');
+    sonido.volume = 0.4;
+    sonido.play();
+  }, 10000);
+});
+
+  if(!usuario){
+    usuario = prompt('Ingresa tu nombre de usuario');
+    if(usuario){
+      localStorage.setItem('usuarioRetro', usuario);
+    } else {
+      usuario = 'Usuario';
+    }
+  }
+
+  const bienvenida = document.getElementById('bienvenida');
+  bienvenida.textContent = usuario + ' se ha unido al servidor';
+  const sonido = document.getElementById('beep');
+  sonido.volume = 0.4;
+  sonido.play(); ' has entrado al sistema';
+  bienvenida.style.opacity = '1';
+});
+</script></body>
+</html>
