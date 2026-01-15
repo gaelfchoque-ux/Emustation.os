@@ -1,0 +1,2 @@
+# Emustation.os
+Emulador
